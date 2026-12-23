@@ -29,11 +29,13 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(discoverable, expected)
         self.assertNotIn("yetong-cover", discoverable)
 
-    def test_writer_upstream_notice_is_kept_separate_from_bundle_license(self) -> None:
-        notice = self.payloads[bundle.archive_name("yetong-xiezuo-huoren/LICENSE")]
-        self.assertIn(b"Human Writing Skill contributors", notice)
-        self.assertIn(b"MIT License", notice)
-        self.assertNotEqual(notice, self.payloads[bundle.archive_name("LICENSE")])
+    def test_bundle_does_not_reference_removed_skills(self) -> None:
+        retired = ("yetong-promo", "yetong-remix", "yetong-stasis-angle", "yetong-xiezuo-huoren")
+        for name, content in self.payloads.items():
+            for identifier in retired:
+                with self.subTest(file=name, skill=identifier):
+                    self.assertNotIn(identifier, name)
+                    self.assertNotIn(identifier.encode(), content)
 
     def test_changed_runtime_rejects_stale_manifest(self) -> None:
         changed = dict(self.payloads)

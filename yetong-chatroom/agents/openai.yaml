@@ -1,0 +1,4 @@
+interface:
+  display_name: "yetong-chatroom（叶童的专家聊天室）"
+  short_description: "按话题推荐专家，确认后逐人模拟发言，归纳分歧和行动建议，支持追问与退出"
+  default_prompt: "使用 $yetong-chatroom，请几位专家讨论，团课改小班会有哪些取舍？"

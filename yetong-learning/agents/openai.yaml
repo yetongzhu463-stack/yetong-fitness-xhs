@@ -1,0 +1,4 @@
+interface:
+  display_name: "yetong-learning（叶童的交互式学习）"
+  short_description: "建立学习计划，每次生成一篇课程文章，根据真实反馈调整难度、例子和下一步"
+  default_prompt: "使用 $yetong-learning，带我从零学社会学，每次写一课，根据我的反馈继续。"

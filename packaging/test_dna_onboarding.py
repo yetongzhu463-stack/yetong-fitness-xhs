@@ -7,14 +7,12 @@ import subprocess
 import sys
 import unittest
 
-
 ROOT = Path(__file__).resolve().parents[1]
 OPENING = (
     "请回答下面几组问题，可以一起答，口语就行，但一定要越详细越好，我来整理。"
     "稍微要有点耐心，这会决定以后你的文案质量。"
 )
-CONTENT_SKILLS = ("yetong-topic", "yetong-copy", "yetong-title", "yetong-review", "yetong-promo", "yetong-timer")
-
+CONTENT_SKILLS = ("yetong-topic", "yetong-copy", "yetong-title", "yetong-review", "yetong-timer")
 
 class DnaOnboardingTests(unittest.TestCase):
     def test_exact_opening_in_guide_and_beginner_help(self):
@@ -66,7 +64,6 @@ class DnaOnboardingTests(unittest.TestCase):
                     capture_output=True, text=True, check=False,
                 )
                 self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
-
 
 if __name__ == "__main__":
     unittest.main()

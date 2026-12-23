@@ -16,14 +16,12 @@ from pathlib import Path
 
 from build_bundle import ARCHIVE_ROOT, collect, registered_files, sha256
 
-
 REPOSITORY = "yetongzhu463-stack/yetong-fitness-xhs"
 MENU_MARKERS = (
     "小红书内容创作｜已交付（文件已核验）",
-    "朋友圈营销｜已交付（文件已核验）",
+    "朋友圈营销｜规划中",
     "业绩管理｜规划中",
 )
-
 
 def run(command: list[str], cwd: Path, environment: dict[str, str], *, timeout: int) -> str:
     result = subprocess.run(
@@ -40,7 +38,6 @@ def run(command: list[str], cwd: Path, environment: dict[str, str], *, timeout: 
         raise RuntimeError(f"命令失败（退出码 {result.returncode}）：{' '.join(command[:4])}\n{detail}")
     return result.stdout
 
-
 def expected_skill_hashes() -> tuple[tuple[str, ...], dict[str, str]]:
     registered_ids, source_files = registered_files()
     skill_ids = ("yetong", *registered_ids)
@@ -56,7 +53,6 @@ def expected_skill_hashes() -> tuple[tuple[str, ...], dict[str, str]]:
     if {f"{identifier}/SKILL.md" for identifier in skill_ids} - expected.keys():
         raise ValueError("本地白名单缺少某个 Skill 入口")
     return skill_ids, expected
-
 
 def installed_skill_hashes(installed_root: Path, skill_ids: tuple[str, ...]) -> dict[str, str]:
     if not installed_root.is_dir():
@@ -81,7 +77,6 @@ def installed_skill_hashes(installed_root: Path, skill_ids: tuple[str, ...]) -> 
                 relative = path.relative_to(installed_root).as_posix()
                 actual[relative] = sha256(path.read_bytes())
     return actual
-
 
 def main() -> int:
     try:
@@ -130,7 +125,6 @@ def main() -> int:
     except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
         print(f"ERROR：{exc}", file=sys.stderr)
         return 1
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

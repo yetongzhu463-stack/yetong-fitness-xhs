@@ -1,0 +1,4 @@
+interface:
+  display_name: "yetong-knowledge（叶童知识库）"
+  short_description: "按目录查原文和版本，建立、收录及检查本地知识库，核对变更与备份"
+  default_prompt: "使用 $yetong-knowledge，检查我指定的知识库里有哪些失效路径或版本冲突，先只读检查。"

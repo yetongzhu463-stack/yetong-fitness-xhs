@@ -13,7 +13,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_RELATIVE = "yetong/references/capability-registry.json"
 MODULE_PATH = PROJECT_ROOT / "yetong/scripts/validate_registry.py"
@@ -21,7 +20,6 @@ SPEC = importlib.util.spec_from_file_location("yetong_registry_validator", MODUL
 assert SPEC is not None and SPEC.loader is not None
 validator = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(validator)
-
 
 class RegistryTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -55,9 +53,9 @@ class RegistryTests(unittest.TestCase):
             capture_output=True, text=True, check=False,
         )
 
-    def catalog(self) -> subprocess.CompletedProcess:
+    def catalog(self, *options: str) -> subprocess.CompletedProcess:
         return subprocess.run(
-            [sys.executable, "-B", "-S", str(PROJECT_ROOT / "yetong/scripts/list_skills.py"), "--root", str(self.root)],
+            [sys.executable, "-B", "-S", str(PROJECT_ROOT / "yetong/scripts/list_skills.py"), "--root", str(self.root), *options],
             capture_output=True, text=True, check=False,
         )
 
@@ -78,15 +76,16 @@ class RegistryTests(unittest.TestCase):
         enabled = validator.validate(self.root, REGISTRY_RELATIVE)
         self.assertEqual(set(enabled), {
             "yetong-dna", "yetong-topic", "yetong-copy", "yetong-review",
-            "yetong-title", "yetong-fengmian-iuiu", "yetong-promo", "yetong-timer", "yetong-update", "yetong-remix", "yetong-stasis-angle", "yetong-zhishiku", "yetong-xiezuo-huoren",
+            "yetong-title", "yetong-fengmian-iuiu", "yetong-timer", "yetong-update",
+            "yetong-chatroom", "yetong-learning", "yetong-deconstruct", "yetong-knowledge",
         })
         lines = {item["id"]: item for item in self.registry["service_lines"]}
         self.assertEqual(set(lines), {"content", "moments", "performance"})
         self.assertEqual(lines["content"]["status"], "active")
-        self.assertEqual(lines["moments"]["status"], "active")
+        self.assertEqual(lines["moments"]["status"], "planned")
         self.assertEqual(lines["performance"]["status"], "planned")
         for item in self.registry["capabilities"]:
-            self.assertIn(item["service_line"], {"shared", "content", "moments"})
+            self.assertIn(item["service_line"], {"shared", "content"})
             self.assertIn(f"${item['id']}", item["menu_trigger"])
         self.assertEqual(self.registry["capabilities"][0]["service_line"], "shared")
         update = next(item for item in self.registry["capabilities"] if item["id"] == "yetong-update")
@@ -94,23 +93,8 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(update["profile_requirement"], "none")
         self.assertIsNone(update["profile_check"])
 
-    def test_course_promo_has_separate_inputs_and_profile_gate(self) -> None:
-        promo = next(item for item in self.registry["capabilities"] if item["id"] == "yetong-promo")
-        self.assertEqual(promo["service_line"], "moments")
-        self.assertEqual(promo["profile_requirement"], "active")
-        self.assertEqual(promo["profile_check"], "yetong-promo/scripts/check_profile.py")
-        self.assertEqual(set(promo["required_any_of"]), {
-            "product_brief", "existing_promo_plan", "existing_moments_draft",
-        })
-        self.assertEqual(set(promo["produces"]), {
-            "product_positioning", "moments_campaign_plan", "moments_copy_recommendations",
-        })
-        self.assertIn(promo["profile_check"], promo["package_files"])
-        self.assertTrue(any("小红书" in example for example in promo["avoid_when"]))
-
-    def test_active_moments_line_cannot_lose_only_specialist(self) -> None:
-        promo = next(item for item in self.registry["capabilities"] if item["id"] == "yetong-promo")
-        promo["enabled"] = False
+    def test_moments_cannot_be_active_without_specialist(self) -> None:
+        next(line for line in self.registry["service_lines"] if line["id"] == "moments")["status"] = "active"
         self.save_registry()
         with self.assertRaisesRegex(ValueError, "moments.*没有启用"):
             validator.validate(self.root, REGISTRY_RELATIVE)
@@ -215,9 +199,6 @@ class RegistryTests(unittest.TestCase):
             validator.validate(self.root, REGISTRY_RELATIVE)
 
     def test_future_moments_module_activates_its_service_line(self) -> None:
-        # Preserve the planned -> active contract with a different future module.
-        next(item for item in self.registry["capabilities"] if item["id"] == "yetong-promo")["enabled"] = False
-        self.registry["service_lines"][1]["status"] = "planned"
         identifier = "yetong-moments"
         entry = f"{identifier}/SKILL.md"
         skill_path = self.root / entry
@@ -269,14 +250,14 @@ class RegistryTests(unittest.TestCase):
         self.prepare_complete_menu()
         result = self.menu()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("运行文件校验通过：14/14", result.stdout)
+        self.assertIn("运行文件校验通过：13/13", result.stdout)
         self.assertIn(str(self.root.resolve()), result.stdout)
         self.assertIn("宿主当前发现／实际调用：本脚本未核验", result.stdout)
         self.assertIn("跨会话持久保存：本脚本未核验", result.stdout)
         self.assertIn("规划中（非安装缺失）", result.stdout)
         self.assertIn("不属于本次安装项", result.stdout)
-        self.assertIn("已给素材的日常短文可用写作感", result.stdout)
-        self.assertIn("长期排期和业绩管理仍未覆盖", result.stdout)
+        self.assertIn("朋友圈营销｜规划中", result.stdout)
+        self.assertIn("业绩管理｜规划中", result.stdout)
         self.assertNotIn("yetong-performance", result.stdout)
         self.assertNotIn("未安装完整", result.stdout)
 
@@ -384,40 +365,107 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(topic["source"], str(path.parent.resolve()))
         self.assertEqual(topic["profile_check"], str((self.root / "yetong-topic/scripts/check_profile.py").resolve()))
 
-    def test_event_angle_is_a_verified_candidate_without_profile_dependency(self) -> None:
+    def test_catalog_only_routes_to_current_skills(self) -> None:
         self.prepare_complete_menu()
         result = self.catalog()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         rows = {row["name"]: row for row in json.loads(result.stdout)}
-        event = rows["yetong-stasis-angle"]
-        self.assertEqual(event["profile_requirement"], "none")
-        self.assertIsNone(event["profile_check"])
-        self.assertEqual(set(event["required_any_of"]), {"selected_event", "event_materials"})
-        self.assertIn("没有合格候选", event["handoff"])
-        self.assertIn("不擅自用附带素材生产选题", event["handoff"])
-        self.assertEqual(event["handoff"], validator.skill_handoff(self.root / "yetong-stasis-angle/SKILL.md"))
-        # Registering event analysis must preserve downstream personalization gates.
-        for identifier in ("yetong-copy", "yetong-topic", "yetong-title"):
+        self.assertEqual(len(rows), 12)
+        for name, row in rows.items():
+            with self.subTest(name=name):
+                self.assertEqual(row["handoff"], validator.skill_handoff(self.root / name / "SKILL.md"))
+        for identifier in ("yetong-copy", "yetong-topic", "yetong-title", "yetong-review", "yetong-timer"):
             self.assertEqual(rows[identifier]["profile_requirement"], "active")
 
-    def test_new_shared_modules_and_cover_are_verified_without_dna(self) -> None:
-        self.prepare_complete_menu()
-        result = self.catalog()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        rows = {row["name"]: row for row in json.loads(result.stdout)}
         self.assertNotIn("yetong-cover", rows)
-        for identifier in ("yetong-fengmian-iuiu", "yetong-zhishiku", "yetong-xiezuo-huoren"):
-            with self.subTest(identifier=identifier):
-                row = rows[identifier]
-                self.assertEqual(row["profile_requirement"], "none")
-                self.assertIsNone(row["profile_check"])
-                self.assertTrue(row["required_any_of"])
-                self.assertEqual(row["handoff"], validator.skill_handoff(self.root / identifier / "SKILL.md"))
-        self.assertIn("exact_text_overlay", rows["yetong-fengmian-iuiu"]["produces"])
-        self.assertIn("knowledge_root", rows["yetong-zhishiku"]["required_any_of"])
-        self.assertEqual(rows["yetong-xiezuo-huoren"]["service_line"], "shared")
-        for identifier in ("yetong-copy", "yetong-topic", "yetong-title", "yetong-promo"):
-            self.assertEqual(rows[identifier]["profile_requirement"], "active")
+        cover = rows["yetong-fengmian-iuiu"]
+        self.assertEqual(cover["profile_requirement"], "none")
+        self.assertIsNone(cover["profile_check"])
+        self.assertTrue(cover["required_any_of"])
+        self.assertIn("exact_text_overlay", cover["produces"])
+
+    def test_shared_learning_tools_work_without_profiles_or_local_sources(self) -> None:
+        self.prepare_complete_menu()
+        rows = {row["name"]: row for row in json.loads(self.catalog().stdout)}
+        menu = self.menu().stdout.split("小红书内容创作｜", 1)[0]
+        for name, output in (("yetong-chatroom", "expert_candidates"),
+                             ("yetong-learning", "feedback_request"),
+                             ("yetong-deconstruct", "seven_tables"),
+                             ("yetong-knowledge", "knowledge_audit")):
+            with self.subTest(name=name):
+                self.assertIn(f"${name}", menu)
+                self.assertEqual(rows[name]["service_line"], "shared")
+                self.assertEqual(rows[name]["profile_requirement"], "none")
+                self.assertIsNone(rows[name]["profile_check"])
+                self.assertEqual(rows[name]["required_any_of"], [])
+                self.assertIn(output, rows[name]["produces"])
+                result = self.catalog("--local-source", name)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                source = json.loads(result.stdout)
+                self.assertEqual(source["name"], name.replace("yetong-", "zyt-"))
+                self.assertEqual(source["status"], "absent")
+                self.assertIsNone(source["entry"])
+
+    def test_knowledge_handoff_and_readonly_checker(self) -> None:
+        self.prepare_complete_menu()
+        rows = {row["name"]: row for row in json.loads(self.catalog().stdout)}
+        row = rows["yetong-knowledge"]
+        self.assertIn("只想找资料", row["handoff"])
+        self.assertIn("恢复备份", row["handoff"])
+        self.assertNotIn("zyt-knowledge", rows)
+        self.assertIn("yetong-update", rows)
+        data = self.root / "example"
+        data.mkdir()
+        nav = data / "SOURCE_OF_TRUTH.md"
+        body = "[current](current.md)\n[missing](old.md)\n"
+        nav.write_text(body, encoding="utf-8")
+        (data / "current.md").write_text("current", encoding="utf-8")
+        checker = self.root / "yetong-knowledge/scripts/check_navigation.py"
+        result = subprocess.run(
+            [sys.executable, "-B", "-S", str(checker), "--root", str(data), "--json", "--fail-on-missing"],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 1, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual([x["kind"] for x in report["findings"]], ["missing_path"])
+        self.assertEqual(report["coverage"]["original_bodies_read"], 0)
+        self.assertEqual(nav.read_text(encoding="utf-8"), body)
+        self.assertEqual(set(data.iterdir()), {nav, data / "current.md"})
+
+    def test_local_source_cannot_enable_a_disabled_module(self) -> None:
+        self.prepare_complete_menu()
+        module = next(row for row in self.registry["capabilities"] if row["id"] == "yetong-chatroom")
+        module["enabled"] = False
+        self.save_registry()
+        self.refresh_manifest()
+        result = self.catalog("--local-source", "yetong-chatroom")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("模块未启用", result.stdout)
+        self.assertNotIn("yetong-chatroom", self.menu().stdout)
+        self.assertNotEqual(self.catalog("--local-source", "yetong-copy").returncode, 0)
+
+    def test_unreviewed_local_content_cannot_replace_a_registered_entry(self) -> None:
+        self.prepare_complete_menu()
+        personal = self.root / "zyt-learning"
+        personal.mkdir()
+        (personal / "SKILL.md").write_text("---\nname: zyt-learning\n---\nnew version\n", encoding="utf-8")
+        result = self.catalog("--local-source", "yetong-learning")
+        self.assertEqual(result.returncode, 0)
+        source = json.loads(result.stdout)
+        self.assertEqual(source["status"], "mismatch")
+        self.assertIsNone(source["entry"])
+        self.assertEqual(source["references"], [])
+        rows = {row["name"]: row for row in json.loads(self.catalog().stdout)}
+        self.assertNotIn("zyt-learning", rows)
+        self.assertEqual(Path(rows["yetong-learning"]["entry"]), self.root.resolve() / "yetong-learning/SKILL.md")
+
+    def test_personal_lookup_requires_intact_bundled_references(self) -> None:
+        self.prepare_complete_menu()
+        dependency = "yetong-deconstruct/references/framework.md"
+        (self.root / dependency).write_text("modified", encoding="utf-8")
+        result = self.catalog("--local-source", "yetong-deconstruct")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(dependency, result.stdout)
 
     def test_enabled_module_without_handoff_is_not_a_dispatch_candidate(self) -> None:
         path = self.root / "yetong-topic/SKILL.md"
@@ -492,7 +540,6 @@ class RegistryTests(unittest.TestCase):
             with self.subTest(marker=marker):
                 path.write_text(f"---\nname: yetong-topic\ndescription: {marker}\n  第一行\n  第二行\n---\n", encoding="utf-8")
                 self.assertEqual(validator.skill_description(path), expected)
-
 
 if __name__ == "__main__":
     unittest.main()

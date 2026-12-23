@@ -1,0 +1,4 @@
+interface:
+  display_name: "yetong-deconstruct（叶童的概念拆解）"
+  short_description: "对照词语在不同场合的用法，找出偷换和错误预设，支持三行回答与七表深拆"
+  default_prompt: "使用 $yetong-deconstruct，拆一下“精准流量”，咨询多和成交多说的是一回事吗？"

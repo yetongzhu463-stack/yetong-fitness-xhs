@@ -6,11 +6,9 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "yetong-topic/references/local-title-contract.md"
-MIRROR_IDS = ("yetong", "yetong-dna", "yetong-copy", "yetong-review", "yetong-title", "yetong-promo", "yetong-timer", "yetong-remix")
-
+MIRROR_IDS = ("yetong", "yetong-dna", "yetong-copy", "yetong-review", "yetong-title", "yetong-timer")
 
 def sync(*, check: bool) -> int:
     if SOURCE.is_symlink() or not SOURCE.is_file():
@@ -33,12 +31,10 @@ def sync(*, check: bool) -> int:
     print(f"地区标题真源与 {len(MIRROR_IDS)} 份运行副本一致" + ("（只读校验）" if check else "（机械同步）"))
     return 0
 
-
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     return sync(check=parser.parse_args().check)
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
