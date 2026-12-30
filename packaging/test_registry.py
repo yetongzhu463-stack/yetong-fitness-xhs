@@ -77,7 +77,7 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(set(enabled), {
             "yetong-dna", "yetong-topic", "yetong-copy", "yetong-review",
             "yetong-title", "yetong-fengmian-iuiu", "yetong-timer", "yetong-update",
-            "yetong-chatroom", "yetong-learning", "yetong-deconstruct", "yetong-knowledge",
+            "yetong-chatroom", "yetong-learning", "yetong-deconstruct", "yetong-knowledge", "yetong-risk-check",
         })
         lines = {item["id"]: item for item in self.registry["service_lines"]}
         self.assertEqual(set(lines), {"content", "moments", "performance"})
@@ -250,7 +250,7 @@ class RegistryTests(unittest.TestCase):
         self.prepare_complete_menu()
         result = self.menu()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("运行文件校验通过：13/13", result.stdout)
+        self.assertIn("运行文件校验通过：14/14", result.stdout)
         self.assertIn(str(self.root.resolve()), result.stdout)
         self.assertIn("宿主当前发现／实际调用：本脚本未核验", result.stdout)
         self.assertIn("跨会话持久保存：本脚本未核验", result.stdout)
@@ -370,7 +370,7 @@ class RegistryTests(unittest.TestCase):
         result = self.catalog()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         rows = {row["name"]: row for row in json.loads(result.stdout)}
-        self.assertEqual(len(rows), 12)
+        self.assertEqual(len(rows), 13)
         for name, row in rows.items():
             with self.subTest(name=name):
                 self.assertEqual(row["handoff"], validator.skill_handoff(self.root / name / "SKILL.md"))
@@ -383,6 +383,22 @@ class RegistryTests(unittest.TestCase):
         self.assertIsNone(cover["profile_check"])
         self.assertTrue(cover["required_any_of"])
         self.assertIn("exact_text_overlay", cover["produces"])
+
+    def test_risk_check_needs_text_but_no_profile(self) -> None:
+        self.prepare_complete_menu()
+        rows = {row["name"]: row for row in json.loads(self.catalog().stdout)}
+        risk = rows["yetong-risk-check"]
+        self.assertEqual(risk["service_line"], "shared")
+        self.assertEqual(risk["profile_requirement"], "none")
+        self.assertIsNone(risk["profile_check"])
+        self.assertIn("existing_draft", risk["required_any_of"])
+        self.assertNotIn("selected_topic", risk["required_any_of"])
+        self.assertIn("platform_risk_annotations", risk["produces"])
+        self.assertIn("content_review", rows["yetong-review"]["produces"])
+        self.assertIn("$yetong-risk-check", self.menu().stdout.split("小红书内容创作｜", 1)[0])
+        for platform in ("xhs", "douyin"):
+            reference = self.root / "yetong-risk-check" / "references" / f"{platform}.json"
+            self.assertTrue(json.loads(reference.read_text(encoding="utf-8"))["sources"])
 
     def test_shared_learning_tools_work_without_profiles_or_local_sources(self) -> None:
         self.prepare_complete_menu()

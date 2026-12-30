@@ -1,0 +1,258 @@
+{
+  "checked_at": "2026-12-30",
+  "coverage": "抖音文案审查，含自然内容、生活服务、电商、广告。要点为编辑归纳，官方链接和条款供核对。公示期、仅目录、无权限页面不得作判定依据。",
+  "sources": [
+    {
+      "id": "DY01",
+      "title": "抖音用户服务协议",
+      "scope": "全部抖音用户",
+      "date": "更新 2026-02-13，生效 2026-02-20",
+      "section": "4.2—4.6、10.2",
+      "note": "复核题文严重不符、歧视、危险挑战、合成误导、过度营销及作品权利。正常提及交易或职业不等于招揽。",
+      "url": "https://www.douyin.com/draft/douyin_agreement/douyin_agreement_user.html?id=6773906068725565448"
+    },
+    {
+      "id": "DY02",
+      "title": "抖音社区自律公约",
+      "scope": "全体用户",
+      "date": "页面 2025-01-20，正文起效 2022-09-13",
+      "section": "第 1—39 项，按主题定位",
+      "note": "10 网络暴力，12 危险行为，13 隐私，16—17 歧视与低俗，21 不实信息，23 价值导向，25 知识产权，26—31 未成年人，32 作弊，33 营销与专业资质，34 导流，35 欺骗与夸大收益，第 35 项（2）包括将互动设为查看已承诺内容的必要条件，36 账号身份。结合语境，不将站外平台名称直接等同恶意导流。",
+      "url": "https://trust.douyin.com/article/15175?channel=safety&enter_from=channel_page"
+    },
+    {
+      "id": "DY03",
+      "title": "抖音内容标识使用规范",
+      "scope": "创作者发布作品",
+      "date": "页面 2026-05-11",
+      "section": "2.1、2.2",
+      "note": "分别核对生成合成、纯个人观点、转载、营销、虚构演绎的自主标识。纯发文设置问题不计进文案删改，不能凭稿件判断已选或漏选。",
+      "url": "https://trust.douyin.com/article/7151778480801102"
+    },
+    {
+      "id": "DY04",
+      "title": "抖音关于升级 AI 内容标识功能的公告",
+      "scope": "AI 生成合成内容",
+      "date": "页面 2025-09-01",
+      "section": "创作者主动添加标识指引",
+      "note": "生成内容按发布工具进行主动声明。平台辅助识别不能证明作者已履行操作，不凭文风推断使用 AI。",
+      "url": "https://trust.douyin.com/article/69831756697378034"
+    },
+    {
+      "id": "DY05",
+      "title": "抖音关于开展“治理 AI 技术滥用”专项的公告（一）",
+      "scope": "AI 使用与治理案例",
+      "date": "页面 2025-06-13",
+      "section": "列举行为第 2—6 项",
+      "note": "复核冒用身份、误导性合成人物发言、虚构事实和教唆绕审。治理案例仅作参照。",
+      "url": "https://trust.douyin.com/article/15868"
+    },
+    {
+      "id": "DY06",
+      "title": "我们对原创的规则",
+      "scope": "原创与转载指引",
+      "date": "页面 2025-01-20",
+      "section": "第 1、2 项",
+      "note": "核实站内搬用、站外转述及简单加工。平台对原创的倡议与具体侵权证据分开，单靠文字相似不能定性。",
+      "url": "https://trust.douyin.com/article/15179?channel=trust&enter_from=copy_link"
+    },
+    {
+      "id": "DY07",
+      "title": "抖音社区热点信息和账号治理规则（试行）",
+      "scope": "社区热点及关联账号",
+      "date": "页面 2025-05-27",
+      "section": "第一、三、六、十条",
+      "note": "对正在传播的事件核对来源、当事人身份、指控与隐私；不得据此要求所有私人训练故事公开证明。",
+      "url": "https://trust.douyin.com/article/15753?channel=safety&enter_from=copy_link"
+    },
+    {
+      "id": "DY08",
+      "title": "生活服务创作者管理总则",
+      "scope": "抖音生活服务类商品营销",
+      "date": "更新 2022-05-25，正文生效 2021-12-24",
+      "section": "1.2、4.1—4.5、5.3",
+      "note": "核对团购服务内容、原价依据、数据出处、赠品门槛。4.2.6 涉私下交易，4.4 涉强专业健康信息。公开版较早，执行前复核新规。",
+      "url": "https://life.douyin.com/support/content/124110"
+    },
+    {
+      "id": "DY09",
+      "title": "随意定价有风险，价格违规需谨慎｜虚假折扣优惠",
+      "scope": "生活服务商户促销解读",
+      "date": "更新 2022-05-25",
+      "section": "虚假折扣、违反价格承诺",
+      "note": "核对划线价、折扣基准和到店实付。仅作排查线索，计价时段和处罚以当期有效规则为准。",
+      "url": "https://life.douyin.com/support/content/124126?menu=1&spaceId=123"
+    },
+    {
+      "id": "DY10",
+      "title": "抖音电商创作者管理总则",
+      "scope": "抖音电商创作者",
+      "date": "修订实施 2024-01-18",
+      "section": "4.2、4.3、4.4、5.3",
+      "note": "查商品夸大、恶意比较、虚构评价、侵权和专业资质。4.2.13 针对借健康知识推广特定医疗健康品类，不能套给普通运动记录。",
+      "url": "https://school.jinritemai.com/doudian/web/article/102117"
+    },
+    {
+      "id": "DY11",
+      "title": "创作者【虚假宣传】处置细则",
+      "scope": "电商推广商品或服务",
+      "date": "更新 2026-08-07",
+      "section": "第二节、4.1—4.3、5.1",
+      "note": "比对基础信息、实际功效和服务履约。对减肥等特殊功效、不可直接对比的效果保证，结合商品能力、语境和证明判断。",
+      "url": "https://school.jinritemai.com/doudian/web/article/102131"
+    },
+    {
+      "id": "DY12",
+      "title": "AI 虚假宣传治理公告",
+      "scope": "电商商家与创作者",
+      "date": "更新 2026-12-28",
+      "section": "第一部分，含 1.1、1.2",
+      "note": "检查是否利用 AI 虚构产品效果、外观参数、特殊功效或治疗效果。添加标识仍需保证事实真实。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aJvVWZ6VyEh7"
+    },
+    {
+      "id": "DY13",
+      "title": "【诱导第三方】处置细则",
+      "scope": "电商商家与创作者",
+      "date": "更新 2026-12-28",
+      "section": "第二节、4.1—4.2",
+      "note": "核对私下联系方式、截图或暗示是否将消费者引向第三方咨询、下单或付款。不能推定普通教练叙述会员来信也是引导。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aHq5uvgaYmeC"
+    },
+    {
+      "id": "DY14",
+      "title": "【引导私下交易】规则解读",
+      "scope": "电商商品分享，场景解读",
+      "date": "更新 2026-07-29",
+      "section": "常见的违规场景",
+      "note": "联看口播、标题、话题、字幕和评论的组合含义。只审用户提供的字句。适用性优先核新版细则。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aHTi3cyFXbDx"
+    },
+    {
+      "id": "DY15",
+      "title": "诱导第三方违规处置公示（2026 年第一期）",
+      "scope": "电商治理公示",
+      "date": "更新 2026-08-24",
+      "section": "一、三",
+      "note": "辅助辨认变相私下交易场景。案例中的处罚不用于推算本稿后果。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aJpSQSLQtsAG"
+    },
+    {
+      "id": "DY16",
+      "title": "巨量营销 · 用户体验类风险规则",
+      "scope": "巨量营销付费素材",
+      "date": "更新 2026-01-15",
+      "section": "一、引人误解",
+      "note": "排查受众范围夸大、暗示功效、提高服务预期和弱化实际消费门槛。只用于广告投放。",
+      "url": "https://support.oceanengine.com/support/content/137617?spaceId=171"
+    },
+    {
+      "id": "DY17",
+      "title": "巨量营销 · 开户总则",
+      "scope": "广告主开户背景",
+      "date": "更新 2026-01-14",
+      "section": "总则及主体资质",
+      "note": "用于区分广告准入与正文审核，不能根据开户规则判定自然流量稿违规。",
+      "url": "https://support.oceanengine.com/support/content/128059?spaceId=171"
+    },
+    {
+      "id": "DY18",
+      "title": "快消和食品家居虚假宣传规则白皮书",
+      "scope": "电商快消、食品家居",
+      "date": "更新 2026-09-01",
+      "section": "一、常见违规，减肥及医疗效果",
+      "note": "代餐、茶饮等品类注意时间、斤数与身材对比连用暗示商品减重，或宣称能替代治疗。不可套用在不卖商品的训练日记上。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aJkzdMC7vUSV"
+    },
+    {
+      "id": "DY19",
+      "title": "耐消和虚拟虚假宣传规则白皮书",
+      "scope": "电商课程及虚拟商品推广",
+      "date": "更新 2026-06-16",
+      "section": "一、功效虚假中的效果保证",
+      "note": "核查以保过、涨粉保证或学员收入、订单案例暗示买课就能复现的内容。仅陈述历史业绩时，先判断与课程购买的关联。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aJkzd19dGoKG"
+    },
+    {
+      "id": "DY20",
+      "title": "珠宝文玩和医疗健康行业虚假宣传规则白皮书",
+      "scope": "医疗健康类商品推广",
+      "date": "更新 2026-06-16",
+      "section": "一、常见违规中的疾病及特殊功效",
+      "note": "当文案涉及医疗健康商品，核实批准范围及依据，注意用比喻暗示疾病治疗或特殊功效。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aJkzdMC7veBT"
+    },
+    {
+      "id": "DY21",
+      "title": "关于修订《限制推广商品创作者准入规则》的公示通知",
+      "scope": "仅供追踪，未作生效条款",
+      "date": "公示 2026-12-23 至 12-30，预计 12-31 生效",
+      "section": "公告开头及第三章",
+      "note": "平台写明公示后另发正式版。不能用本通知认定违规或承诺已准入，先查当前生效文件。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aJvLHzjFjZjh"
+    },
+    {
+      "id": "DY22",
+      "title": "教育培训类限制推广商品创作者准入准出细则",
+      "scope": "推广教育培训类商品的电商创作者",
+      "date": "更新 2025-05-27",
+      "section": "教育培训表格",
+      "note": "先确认联盟、商家身份及类目授权。创作者考试、绑定店铺资质等属于准入问题，不能靠替换词语解决。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aJ5DHSqPXG88"
+    },
+    {
+      "id": "DY23",
+      "title": "【教育培训】虚假宣传违规案例库",
+      "scope": "电商培训课程营销，案例索引",
+      "date": "更新 2025-06-25",
+      "section": "高频违规 1、2",
+      "note": "仅用于识别效果保证和虚假促销。关联的两份旧细则已下线，不能引用为有效条款。课程保证优先查 DY11 和 DY19。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aJRQSznY1oyJ"
+    },
+    {
+      "id": "DY24",
+      "title": "【违规营销：蹭热点】规则解读",
+      "scope": "电商商业营销解读",
+      "date": "更新 2022-09-22",
+      "section": "正文定义",
+      "note": "仅用于发现借公共灾害、社会事件做违规营销的线索。正常评论热点不因此删改，核对专项现行要求。",
+      "url": "https://school.jinritemai.com/doudian/web/article/aHaxPfMgePMw"
+    },
+    {
+      "id": "DY25",
+      "title": "巨量营销 · 素材计划通用审核规范",
+      "scope": "广告投放",
+      "date": "更新 2026-01-15",
+      "section": "第一部分及目录第二、六、八部分",
+      "note": "核对是否借国家标志商业背书。虚假误导、证明和文案准确性仅核到目录，先查具体行业条文。",
+      "url": "https://support.oceanengine.com/support/content/128061?spaceId=171"
+    },
+    {
+      "id": "DY26",
+      "title": "教育培训行业素材审核规则解读（一）",
+      "scope": "成人学历、考研、留学广告举例",
+      "date": "更新 2026-01-14",
+      "section": "覆盖范围、常见问题表和 2.1",
+      "note": "教师教龄与证明、效果保证和焦虑宣传是重点。不得套用到普通健身教练自述年资。",
+      "url": "https://support.oceanengine.com/support/content/143988?spaceId=171"
+    },
+    {
+      "id": "DY27",
+      "title": "教育培训行业素材审核规则解读（二）",
+      "scope": "职业资格等培训广告，先核投放类目",
+      "date": "更新 2026-01-14",
+      "section": "覆盖范围、常见问题表 2.5—2.8",
+      "note": "广告避免保证通过、拿证、高薪，核对事实依据、同行比较。不能仅因出现教学一词就认定培训广告。",
+      "url": "https://support.oceanengine.com/support/content/143989?spaceId=171"
+    },
+    {
+      "id": "DY28",
+      "title": "医药健康类素材审核规则解读",
+      "scope": "医药健康广告",
+      "date": "更新 2026-07-20",
+      "section": "问题表 1.1—1.7 及 1.1 案例",
+      "note": "核对治疗宣称是否超出批准范围，注意保证疗效及刻意制造健康恐惧。健身经验不直接适用医疗器械广告要求。",
+      "url": "https://support.oceanengine.com/support/content/207942?spaceId=171"
+    }
+  ]
+}

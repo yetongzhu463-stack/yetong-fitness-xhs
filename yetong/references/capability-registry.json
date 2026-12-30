@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "scope": "小红书内容面向教练所在地区的线下潜在会员，含每日热点，个性化任务按各模块核验档案。专家聊天室、交互式学习、概念拆解和本地知识库按本次问题接手，不要求人物 DNA 或服务地区。",
+  "scope": "小红书内容面向教练所在地区的线下潜在会员，含每日热点，个性化任务按各模块核验档案。专家聊天室、交互式学习、概念拆解和本地知识库按本次问题接手，不要求人物 DNA 或服务地区。文案违规审查适用于已有的小红书和抖音文字，无需建档。",
   "service_lines": [
     {
       "id": "content",
@@ -195,6 +195,45 @@
       "offer_fit": "按指定目录与授权工作，不要求人物档案。查询不触发建库，检查不自动修复。",
       "profile_check": null,
       "priority": 69,
+      "enabled": true
+    },
+    {
+      "id": "yetong-risk-check",
+      "service_line": "shared",
+      "menu_label": "文案违规审查（小红书／抖音）",
+      "menu_trigger": "使用 $yetong-risk-check，逐句检查这份文案的发布风险，只标必要删改和依据。",
+      "entry": "yetong-risk-check/SKILL.md",
+      "package_files": [
+        "yetong-risk-check/SKILL.md",
+        "yetong-risk-check/agents/openai.yaml",
+        "yetong-risk-check/references/LICENSE",
+        "yetong-risk-check/references/context.md",
+        "yetong-risk-check/references/xhs.json",
+        "yetong-risk-check/references/douyin.json"
+      ],
+      "purpose": "逐句审查已有文案的发布风险，按平台标出必要删改与核实项",
+      "use_when": [
+        "检查小红书或抖音文字的违规风险、敏感词或导流问题",
+        "按平台规则标出原稿中哪些句子需要核实、修改或删除"
+      ],
+      "avoid_when": [
+        "只要选题、创作、润色或内容质量体检",
+        "要求审核画面、出具法律意见、保证过审或代发"
+      ],
+      "profile_requirement": "none",
+      "required_any_of": [
+        "existing_draft",
+        "existing_title",
+        "spoken_text",
+        "hashtags",
+        "subtitle_text"
+      ],
+      "produces": [
+        "platform_risk_annotations"
+      ],
+      "offer_fit": "只需待审文字。指定平台时只审该平台，默认分别核对小红书和抖音。",
+      "profile_check": null,
+      "priority": 71,
       "enabled": true
     },
     {

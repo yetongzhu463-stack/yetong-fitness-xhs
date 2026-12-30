@@ -1,0 +1,285 @@
+{
+  "checked_at": "2026-12-30",
+  "coverage": "中国大陆小红书健身内容发布相关官方公开页面。note 为 AI 归纳，部分为专项公告、导航和产品指引。引用前核对适用范围、日期与原文。",
+  "sources": [
+    {
+      "id": "A01",
+      "title": "小红书社区公约 2.0",
+      "scope": "全社区，含经营者",
+      "date": "页面 2026-10-20",
+      "section": "一至三部分",
+      "note": "分享亲历、核对科学依据、保护隐私。第一部分建议对 AI 润色或再创作也尽量说明；与协议 5.2 对非真实合成内容的显著标识要求分开。经营者应公开身份，拿出可支持效果的证据并使用平台交易工具。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=95db253cf66ba2552d7513659e2f1a8d&userType=6"
+    },
+    {
+      "id": "A02",
+      "title": "小红书用户服务协议",
+      "scope": "全体用户",
+      "date": "更新 2026-12-22，生效 2026-12-29",
+      "section": "第 4.2、4.3、5.1、5.2 条",
+      "note": "核对文字、图像、音视频来源和授权。合成内容不得伪称真实，非真实合成信息要显著标识，不得恶意删除、篡改、伪造或隐匿 AI 标识。",
+      "url": "https://agree.xiaohongshu.com/h5/terms/ZXXY20220331001/-1"
+    },
+    {
+      "id": "A03",
+      "title": "小红书社区规范",
+      "scope": "社区内容与行为",
+      "date": "更新 2021-12-17，生效 2021-12-24",
+      "section": "第 2 至 6 节",
+      "note": "覆盖未成年人、低俗、导流、攻击、标题误导、危险示范、作弊、侵权和处置。公开版日期较早，涉及专项问题叠加后续文件。",
+      "url": "https://agree.xiaohongshu.com/h5/terms/ZXXY20221213003/-1"
+    },
+    {
+      "id": "A04",
+      "title": "关于互动作弊行为的治理公告",
+      "scope": "社区互动",
+      "date": "页面 2026-10-20",
+      "section": "一、常见虚假互动行为",
+      "note": "检查粉丝、赞藏和阅读量的来源，排除购买、批量小号、工具造量。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=f1331590875a06acdd0ddaa48638aa8b&userType=6"
+    },
+    {
+      "id": "A05",
+      "title": "流量作弊界定",
+      "scope": "互动与涨粉",
+      "date": "页面 2026-10-20",
+      "section": "一、连续点赞及二、作弊行为",
+      "note": "真实读者连续点赞和组织互赞不同。查互暖群、红包换互动、付费刷量和任务平台派单。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=81c516d07265f7cc23351c47121f4060&userType=6"
+    },
+    {
+      "id": "A06",
+      "title": "交易导流违规管理细则",
+      "scope": "所有用户，含非商家",
+      "date": "修订生效 2026-09-18",
+      "section": "第一至三条、第五条",
+      "note": "排查从笔记、主页、评论、群聊、私信到站外咨询或交易的引导，包括暗示、截图、水印、索取联系方式。各身份的处置分开看。",
+      "url": "https://school.xiaohongshu.com/rule/detail/106/3339"
+    },
+    {
+      "id": "A07",
+      "title": "侵权投诉指引",
+      "scope": "权利人投诉侵权",
+      "date": "自公布起生效，未见具体日期",
+      "section": "一、必要材料及二、发送渠道",
+      "note": "先确定权利类型，再核对身份证明、权属及侵权证据。单张笔记截图通常不够。自己收到平台处罚时另走笔记或账号申诉。",
+      "url": "https://agree.xiaohongshu.com/h5/terms/ZXXY20230215001/-1"
+    },
+    {
+      "id": "B01",
+      "title": "小红书专业号服务协议",
+      "scope": "使用专业号服务的账号",
+      "date": "更新 2026-12-25",
+      "section": "第 5.4、5.5 条",
+      "note": "账号发布者承担素材权利与内容责任。绑定店铺时还要核对店铺主体可使用的发布权限。",
+      "url": "https://agree.xiaohongshu.com/h5/terms/ZXXY20220316001/-1"
+    },
+    {
+      "id": "B02",
+      "title": "专业号合规经营指南",
+      "scope": "专业号经营自查",
+      "date": "更新 2026-06-08",
+      "section": "二至四、资质、营销内容、账号行为",
+      "note": "核对认证主体与实际业务，检查图文、视频、评论和私信中的假经历、夸大宣传、站外联系方式及绝对化营销用语。",
+      "url": "https://ad.xiaohongshu.com/next_help/docs/cfa457375a0dffd3bd04453f42b9731e"
+    },
+    {
+      "id": "B03",
+      "title": "专业号违规营销及 AI 类违规行为治理说明",
+      "scope": "企业号及 KOS 员工号",
+      "date": "公告 2026-10-30",
+      "section": "一、治理范围",
+      "note": "核对多账号是否伪装成不同顾客制造口碑。重点检查 AI 伪造经历、对话，或未经许可仿冒公众人物声像。",
+      "url": "https://ad.xiaohongshu.com/next_help/docs/69c1a398db68750fe77e40c026386649#d411507419b4407468a8afb6d76ceea4"
+    },
+    {
+      "id": "B04",
+      "title": "私信获客工具 · 留资卡产品说明",
+      "scope": "符合开放条件的聚光客户及员工号",
+      "date": "更新 2026-12-30",
+      "section": "产品背景、使用条件及近期更新",
+      "note": "核对本账号、行业和实际开通权限。该文档介绍官方工具，不能据此推断所有账号都能收集电话。",
+      "url": "https://sxt.xiaohongshu.com/help/docs/88ceab2a6fbf14c096f50392e884ada2"
+    },
+    {
+      "id": "B05",
+      "title": "专业号认证规则规范",
+      "scope": "企业专业号申请、年审、改信息",
+      "date": "更新 2026-10-12",
+      "section": "第 3.4 节、第五部分",
+      "note": "核对行业与认证主体，查名称里是否夹带站外联系信息，以及品牌、场所等名称的证明。",
+      "url": "https://ad.xiaohongshu.com/next_help/docs/195c5fe505c71b4b0335a2fe0d61d8e0"
+    },
+    {
+      "id": "B06",
+      "title": "专业号资质规范",
+      "scope": "企业专业号行业资质",
+      "date": "更新 2026-12-25",
+      "section": "第 3.12 节文体娱乐 · 健身场馆",
+      "note": "境内健身场馆一栏列出个体工商户和企业两类主体。场馆资质与个人教练身份分开核实。",
+      "url": "https://ad.xiaohongshu.com/next_help/docs/fa5344936e6d0c037dc2be02ee20f029"
+    },
+    {
+      "id": "B07",
+      "title": "个人专业号职业资质认证规则规范",
+      "scope": "中国大陆个人专业号申请职业认证",
+      "date": "更新 2026-11-24",
+      "section": "适用范围、第一部分及职业列表",
+      "note": "职业标签对应本人资质。本次可见列表未检出健身教练条目，不能据此推断永久不开放，核对 APP 实际申请页。",
+      "url": "https://ad.xiaohongshu.com/next_help/docs/3e470f8606b6b6b163a709dfd30049de"
+    },
+    {
+      "id": "C01",
+      "title": "蒲公英导流规则",
+      "scope": "蒲公英合作笔记",
+      "date": "生效 2025-10-13，页面 2026-10-29",
+      "section": "规则内容第 1—6 项及末尾注释",
+      "note": "检查图片、视频、正文、投票、话题和标签中的站外联系与交易指引。投放广告时另看聚光广告规则。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=5970adf463d4e9f8cf0df7611e088278&userType=6"
+    },
+    {
+      "id": "C02",
+      "title": "小红书低差营销治理规则",
+      "scope": "商业推广，含蒲公英合作笔记",
+      "date": "页面 2026-10-20",
+      "section": "一、上线背景及三、常见问题",
+      "note": "核实评价来源，复查生硬植入、虚构体验及低质营销表现。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=1962356de07c4fff1a11eaed8ab8e0e2&userType=6"
+    },
+    {
+      "id": "C03",
+      "title": "关于虚假、低差营销行为的治理公告",
+      "scope": "营销内容",
+      "date": "治理起始 2025-10-01",
+      "section": "一、治理范围",
+      "note": "排查假故事、假测评、假权威和夸大效果，也要检查标题党、负面情绪炒作及同质化营销模板。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=89dfe461d20c6b722135be9afbfad350&userType=6"
+    },
+    {
+      "id": "C04",
+      "title": "关于不正当商业竞争行为的治理公告",
+      "scope": "同业商业竞争",
+      "date": "治理起始 2025-10-10",
+      "section": "第 1.1—1.3 项",
+      "note": "避免无依据地指责同行、刻意设计不公平比较，或在其他经营者的内容下主动截取客户。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=48200fa0a475d0fddbf98dd47132562d&userType=6"
+    },
+    {
+      "id": "C05",
+      "title": "禁入行业规则",
+      "scope": "蒲公英品合笔记",
+      "date": "页面 2026-10-20",
+      "section": "第 3 类，尤其 e 项",
+      "note": "减肥产品列入禁止合作推广及露出的类别。先判定推广对象，不能由此推出所有减脂训练笔记都禁止发布。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=a818a73899f87adf76fbbf114e63fad5&userType=6"
+    },
+    {
+      "id": "C06",
+      "title": "特殊行业准入规则",
+      "scope": "品牌内容合作",
+      "date": "页面 2026-10-20",
+      "section": "一、医疗健康",
+      "note": "保健食品、医疗器械等分品类核对主体和产品资质，正文举例不代表已获得准入。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=2c6293256610d97787e04e3e1f5a6a3a&userType=6"
+    },
+    {
+      "id": "C07",
+      "title": "内容合作笔记法律法规要求",
+      "scope": "合作笔记",
+      "date": "页面 2026-10-20",
+      "section": "清单第 4、6、11、13 项",
+      "note": "复核隐私、人身安全、歧视、未成年人权益和利用负面热点推销服务等问题。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=04e84aa0a65150bb0b127abb8b109c87&userType=6"
+    },
+    {
+      "id": "C08",
+      "title": "蒲公英商业合规",
+      "scope": "蒲公英商业合作",
+      "date": "页面 2026-10-20",
+      "section": "通用要求及教育培训等分行业条目",
+      "note": "属于教育培训的推广，检查保过、保证高薪、受益人背书、培训前后薪资比较及免费领课条件。先确认实际行业归类。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=f9573834030564d57789ad5a9ee7545a&userType=4"
+    },
+    {
+      "id": "C09",
+      "title": "蒲公英内容审核规范",
+      "scope": "蒲公英合作稿",
+      "date": "页面 2026-12-07",
+      "section": "常见问题、商业风险中的承诺保证与减肥瘦身条目",
+      "note": "核对产品功效、承诺和上下文。健康餐食的品类描述与宣称吃后就会瘦要分开看。加投广告另审。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=9dc88838d2254b3f33b469c4a1232651&userType=6"
+    },
+    {
+      "id": "C10",
+      "title": "关于规范商业推广内容中不正当竞争行为的说明",
+      "scope": "商业横向测评",
+      "date": "页面 2026-11-10",
+      "section": "二、治理重点",
+      "note": "复查用测评外观隐藏合作关系、放大竞品短板和制造消费焦虑的内容。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=330ed6fc84e95b3f69a2aca6c1b9c96a&userType=4"
+    },
+    {
+      "id": "C11",
+      "title": "关于蒲公英加强对医疗医药领域内容管控的公告",
+      "scope": "蒲公英医药健康合作",
+      "date": "页面 2026-10-20，执行日待核",
+      "section": "二、管控范围及三、其他说明",
+      "note": "涉及特定医药产品或服务的推荐与证明。公告写明执行时间另行通知，引用前要查后续公告及站内信。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=6f23bc23acfe5edf82c060b3f72bb773&userType=4"
+    },
+    {
+      "id": "D01",
+      "title": "「虚假宣传：功效虚假」实施细则",
+      "scope": "商品功效分享，含其他分享用户",
+      "date": "修订生效 2026-03-24",
+      "section": "一至三，含减肥功效虚假宣传",
+      "note": "检查商品是否被暗示有治疗作用、快速减重或不反弹等缺乏依据的效果。纯训练记录另按社区规则判断。",
+      "url": "https://school.xiaohongshu.com/rule/unique/12746"
+    },
+    {
+      "id": "D02",
+      "title": "小红书直播服务协议",
+      "scope": "开通直播的用户",
+      "date": "更新并生效 2025-06-09",
+      "section": "第 1.3、2.5、3.3 条",
+      "note": "机构开播要核验主体与受托主播资格。健身直播前检查现场安全、人物授权和内容合规。",
+      "url": "https://agree.xiaohongshu.com/h5/terms/ZXXY20220401002/-1"
+    },
+    {
+      "id": "D03",
+      "title": "医疗健康直播内容违规管理规范公示",
+      "scope": "直播带货的买手和商家",
+      "date": "公示版生效 2024-10-31",
+      "section": "第 1.2、3.3 节",
+      "note": "查无依据治疗说法和辟谷减肥等宣传。属于直播带货公示文本，使用前核对后续修订。",
+      "url": "https://school.xiaohongshu.com/rule/detail/3025"
+    },
+    {
+      "id": "D04",
+      "title": "小红书电商维权投诉与申诉指引修订公示",
+      "scope": "电商交易场景的权利人及经营者",
+      "date": "公示版生效 2025-10-20",
+      "section": "总则、第 2.1 节及投诉材料",
+      "note": "遇到商品推广素材的权属争议，按侵权类型确认权属、原件、授权和被投诉内容。普通笔记另看社区渠道。",
+      "url": "https://school.xiaohongshu.com/rule/detail/10019"
+    },
+    {
+      "id": "E01",
+      "title": "聚光内容审核规则总则",
+      "scope": "付费广告物料",
+      "date": "更新 2026-03-23",
+      "section": "禁投目录、第 3.4、3.6 节",
+      "note": "先查所投业务能否投放，再检查素材是否诱导站外交易或诱导互动。普通笔记的正常交流不能只凭这份广告规范判定。",
+      "url": "https://ad.xiaohongshu.com/next_help/docs/8dc5bd9c45c9a90cb9912f3400d43f92"
+    },
+    {
+      "id": "E02",
+      "title": "蒲公英广告投放规范",
+      "scope": "合作笔记追加广告",
+      "date": "页面 2026-10-20",
+      "section": "第一部分，行业规则导航",
+      "note": "进入聚光审核总则与行业规则，按实际投放类别查生活服务、医疗、教育等专项要求。此页作导航。",
+      "url": "https://pgy.xiaohongshu.com/help/detail?id=6f52073c619d221f431a46509b17da15&userType=6"
+    }
+  ]
+}

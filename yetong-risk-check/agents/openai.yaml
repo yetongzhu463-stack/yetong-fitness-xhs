@@ -1,0 +1,4 @@
+interface:
+  display_name: "yetong-risk-check（叶童·文案违规审查）"
+  short_description: "逐句审查小红书和抖音文案，标出保留、待核实和必要删改，附平台依据"
+  default_prompt: "请用 $yetong-risk-check 逐句检查这份文案，未指定平台则对照小红书和抖音，保留原话，只标出必要删改及依据。"
